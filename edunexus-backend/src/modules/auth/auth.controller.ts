@@ -90,3 +90,25 @@ export const loginUser = async (req: Request, res: Response) => {
         res.status(500).json({ message: "Internal server error" });
     }
 }
+
+export const getCurrentUser = async (req: Request, res: Response) => {
+    try {
+        const user = await User.findById(req.user?.userId);
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+        res.status(200).json({
+            "message": "User found",
+            "user": {
+                "id": user._id,
+                "name": user.name,
+                "email": user.email,
+                "role": user.role,
+                "tenantId": user.tenantId
+            }
+        });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: "Internal server error" });
+    }
+}
